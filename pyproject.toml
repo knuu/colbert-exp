@@ -1,0 +1,44 @@
+[project]
+name = "ruri-colbert"
+version = "0.1.0"
+description = "Train and evaluate ruri-v3 as a PyLate ColBERT model on JMTEB JAQKET."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "accelerate>=1.7.0",
+  "datasets>=3.6.0",
+  "pydantic>=2.11.0",
+  "pylate[eval]>=1.2.0",
+  "pyyaml>=6.0.2",
+  "rich>=13.9.0",
+  "sentence-transformers>=4.1.0",
+  "torch>=2.7.0",
+  "transformers>=4.48.0",
+  "typer>=0.15.0",
+]
+
+[project.scripts]
+ruri-colbert = "ruri_colbert.cli:app"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.11.0",
+  "ty>=0.0.1a1",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.0,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

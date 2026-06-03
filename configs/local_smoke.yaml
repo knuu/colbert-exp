@@ -1,0 +1,37 @@
+run_id: local_smoke
+seed: 42
+device: mps
+model:
+  name: cl-nagoya/ruri-v3-30m
+  query_prefix: "検索クエリ: "
+  document_prefix: "検索文書: "
+  query_length: 64
+  document_length: 180
+  embedding_size: 128
+dataset:
+  variant: lite
+  split: test
+  max_queries: 8
+  max_corpus_documents: 256
+training:
+  objective: contrastive
+  output_dir: artifacts/local_smoke/model
+  num_train_epochs: 1
+  per_device_train_batch_size: 2
+  learning_rate: 0.00002
+  max_steps: 2
+  gather_across_devices: false
+teacher:
+  model_name: cl-nagoya/ruri-v3-reranker-310m
+  batch_size: 8
+  top_k: 16
+index:
+  index_dir: artifacts/local_smoke/index
+  index_name: jaqket_lite_local
+  overwrite: true
+retrieval:
+  top_k: 100
+output:
+  data_dir: data/local_smoke
+  run_dir: runs/local_smoke
+  artifacts_dir: artifacts/local_smoke

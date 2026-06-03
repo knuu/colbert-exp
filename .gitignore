@@ -1,0 +1,14 @@
+.venv/
+.ruff_cache/
+.ty/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+data/
+runs/
+artifacts/
+checkpoints/
+
+.DS_Store
