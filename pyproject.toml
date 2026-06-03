@@ -37,7 +37,7 @@ src = ["src", "tests"]
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+select = ["B", "E", "F", "I", "PLC0415", "RUF", "SIM", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

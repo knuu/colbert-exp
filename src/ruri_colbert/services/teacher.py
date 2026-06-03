@@ -3,6 +3,8 @@
 from collections import defaultdict
 from pathlib import Path
 
+from sentence_transformers import CrossEncoder
+
 from ruri_colbert.adapters.jsonl import JsonlTeacherScoreRepository, JsonResultRepository
 from ruri_colbert.domain import DatasetBundle, ExperimentConfig, KDExample, RetrievalHit
 
@@ -21,8 +23,6 @@ class TeacherScoringService:
         retrieval_run_path: Path,
         output_path: Path,
     ) -> list[KDExample]:
-        from sentence_transformers import CrossEncoder
-
         result_repository = JsonResultRepository()
         hits = result_repository.read_retrieval_hits(retrieval_run_path)
         examples = _candidate_examples(bundle, hits, config.teacher.top_k)

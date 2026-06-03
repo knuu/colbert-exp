@@ -1,8 +1,13 @@
 """PyLate-backed training and retrieval services."""
 
+import json
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+from datasets import Dataset
+from pylate import indexes, losses, models, retrieve, utils
+from sentence_transformers import SentenceTransformerTrainer, SentenceTransformerTrainingArguments
 
 from ruri_colbert.adapters.jsonl import JsonResultRepository
 from ruri_colbert.domain import (
@@ -24,10 +29,6 @@ class PyLateTrainingService:
         config: ExperimentConfig,
         triplet_path: Path,
     ) -> None:
-        from datasets import Dataset
-        from pylate import losses, utils
-        from sentence_transformers import SentenceTransformerTrainer
-
         model = _build_colbert_model(config)
         triplets = _read_jsonl_dicts(triplet_path)
         dataset = Dataset.from_list(
@@ -59,10 +60,6 @@ class PyLateTrainingService:
         bundle: DatasetBundle,
         kd_path: Path,
     ) -> None:
-        from datasets import Dataset
-        from pylate import losses, utils
-        from sentence_transformers import SentenceTransformerTrainer
-
         model = _build_colbert_model(config)
         kd_rows = _read_jsonl_dicts(kd_path)
         train_dataset = Dataset.from_list(kd_rows)
@@ -102,8 +99,6 @@ class PyLateRetrievalService:
         bundle: DatasetBundle,
         result_repository: JsonResultRepository,
     ) -> MetricsReport:
-        from pylate import indexes, retrieve
-
         model = _build_colbert_model(config)
         index = indexes.PLAID(
             index_folder=config.index.index_dir,
@@ -168,8 +163,6 @@ class PyLateRetrievalService:
 
 
 def _build_colbert_model(config: ExperimentConfig) -> Any:
-    from pylate import models
-
     return models.ColBERT(
         model_name_or_path=config.model.name,
         device=_runtime_device(config),
@@ -183,8 +176,6 @@ def _build_colbert_model(config: ExperimentConfig) -> Any:
 
 
 def _training_arguments(config: ExperimentConfig) -> Any:
-    from sentence_transformers import SentenceTransformerTrainingArguments
-
     return SentenceTransformerTrainingArguments(
         output_dir=config.training.output_dir,
         num_train_epochs=config.training.num_train_epochs,
@@ -203,8 +194,6 @@ def _training_arguments(config: ExperimentConfig) -> Any:
 
 
 def _read_jsonl_dicts(path: Path) -> list[dict[str, Any]]:
-    import json
-
     rows: list[dict[str, Any]] = []
     with path.open("r", encoding="utf-8") as file:
         for line in file:

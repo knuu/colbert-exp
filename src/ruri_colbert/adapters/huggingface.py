@@ -4,6 +4,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from datasets import load_dataset
+
 from ruri_colbert.domain import (
     DatasetBundle,
     DatasetVariant,
@@ -30,8 +32,6 @@ class HuggingFaceJaqketDatasetRepository:
     """Loads JAQKET variants from Hugging Face datasets."""
 
     def load(self, config: ExperimentConfig) -> DatasetBundle:
-        from datasets import load_dataset
-
         dataset_name = config.dataset.hf_name
         plan = self.load_plan(config)
         corpus_rows = load_dataset(dataset_name, plan.corpus_config, split=plan.corpus_split)
